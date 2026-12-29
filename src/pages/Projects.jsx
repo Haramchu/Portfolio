@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { FaInstagram, FaTiktok, FaExternalLinkAlt } from "react-icons/fa";
 import { BiLinkExternal } from "react-icons/bi";
+import Seo from "../components/Seo";
 
 import amertaImg from "../assets/amerta-dashboard.jpg";
 import amsesmanWebImg from "../assets/amsesman-web.jpg";
@@ -193,6 +194,11 @@ export default function Projects() {
 
   return (
     <div className="py-6 space-y-8">
+      <Seo
+        title="Projects | Clement Samuel Marly"
+        description="Explore live client websites (amsesman.com, pjm-id.com), enterprise software systems, academic builds, and ventures by Clement Samuel Marly."
+        path="/projects"
+      />
       {/* Header & Filter Bar */}
       <motion.div
         initial={{ opacity: 0, y: 16 }}
@@ -201,9 +207,9 @@ export default function Projects() {
         className="flex flex-col sm:flex-row sm:items-end justify-between gap-4"
       >
         <div className="space-y-1.5">
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
             Projects
-          </h2>
+          </h1>
           <p className="text-sm sm:text-base text-slate-600">
             Selected client websites, enterprise systems, academic builds, and ventures.
           </p>
@@ -231,119 +237,130 @@ export default function Projects() {
       </motion.div>
 
       {/* Projects Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {visibleProjects.map((project, idx) => (
-          <motion.article
-            key={project.id}
-            layout
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35, delay: idx * 0.04 }}
-            className={`group flex flex-col justify-between bg-white border border-slate-200/80 rounded-2xl p-6 shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 ${
-              project.featured ? "md:col-span-2" : ""
-            }`}
-          >
-            <div className="space-y-4">
-              {/* Top Meta Row */}
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div className="space-y-0.5">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-blue-600">
-                    {project.subtitle}
-                  </p>
-                  <h3 className="text-xl font-bold text-slate-900">{project.title}</h3>
-                </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+        {visibleProjects.map((project, idx) => {
+          const isFeatured = Boolean(project.featured && project.liveUrl && project.images.length > 0);
+          return (
+            <motion.article
+              key={project.id}
+              layout
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35, delay: idx * 0.04 }}
+              className={`group flex flex-col justify-between bg-white border border-slate-200/80 rounded-2xl p-6 shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 ${
+                project.featured ? "md:col-span-2 xl:col-span-3" : ""
+              }`}
+            >
+              <div
+                className={
+                  isFeatured
+                    ? "grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"
+                    : "space-y-4"
+                }
+              >
+                <div className={isFeatured ? "lg:col-span-5 space-y-4" : "space-y-4"}>
+                  {/* Top Meta Row */}
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div className="space-y-0.5">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-blue-600">
+                        {project.subtitle}
+                      </p>
+                      <h3 className="text-xl font-bold text-slate-900">{project.title}</h3>
+                    </div>
 
-                <div className="flex flex-wrap items-center gap-2">
-                  <StatusBadge label={project.status.label} variant={project.status.variant} />
-                  {project.liveUrl && (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-semibold shadow-sm hover:from-blue-700 hover:to-indigo-700 transition"
-                    >
-                      <span>{project.liveLabel}</span>
-                      <FaExternalLinkAlt className="text-[10px]" />
-                    </a>
-                  )}
-                </div>
-              </div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <StatusBadge label={project.status.label} variant={project.status.variant} />
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-semibold shadow-sm hover:from-blue-700 hover:to-indigo-700 transition"
+                        >
+                          <span>{project.liveLabel}</span>
+                          <FaExternalLinkAlt className="text-[10px]" />
+                        </a>
+                      )}
+                    </div>
+                  </div>
 
-              <p className="text-slate-600 text-sm leading-relaxed">{project.description}</p>
+                  <p className="text-slate-600 text-sm leading-relaxed">{project.description}</p>
 
-              <TechBadges items={project.tech} />
+                  <TechBadges items={project.tech} />
 
-              {project.socialLinks && (
-                <div className="flex flex-wrap items-center gap-3 pt-1">
-                  {project.socialLinks.map(({ href, icon: Icon, label }) => (
-                    <a
-                      key={label}
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 hover:text-blue-600 hover:border-blue-200 transition"
-                    >
-                      <Icon className="text-sm text-blue-600" />
-                      <span>{label}</span>
-                    </a>
-                  ))}
-                </div>
-              )}
-
-              {/* Media Preview */}
-              {project.images.length > 0 && (
-                <div className="pt-2">
-                  {project.liveUrl ? (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block rounded-xl overflow-hidden border border-slate-200 bg-slate-50 shadow-inner group/img"
-                    >
-                      <div className="flex items-center justify-between px-3.5 py-2 bg-slate-100 border-b border-slate-200/80">
-                        <div className="flex items-center gap-1.5">
-                          <span className="w-2.5 h-2.5 rounded-full bg-rose-400" />
-                          <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
-                          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
-                        </div>
-                        <span className="text-xs font-medium text-slate-500 bg-white px-2.5 py-0.5 rounded border border-slate-200/80">
-                          https://{project.liveLabel}
-                        </span>
-                        <span className="text-xs font-semibold text-blue-600 group-hover/img:underline">
-                          Open ↗
-                        </span>
-                      </div>
-                      <div className="overflow-hidden">
-                        <img
-                          src={project.images[0].src}
-                          alt={project.images[0].alt}
-                          className="w-full max-h-96 object-cover object-top group-hover/img:scale-[1.02] transition-transform duration-500"
-                        />
-                      </div>
-                    </a>
-                  ) : project.images.length > 1 ? (
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                      {project.images.map((img) => (
-                        <img
-                          key={img.alt}
-                          src={img.src}
-                          alt={img.alt}
-                          className="w-full h-48 object-contain rounded-xl bg-slate-50 border border-slate-200/80 p-1.5"
-                        />
+                  {project.socialLinks && (
+                    <div className="flex flex-wrap items-center gap-3 pt-1">
+                      {project.socialLinks.map(({ href, icon: Icon, label }) => (
+                        <a
+                          key={label}
+                          href={href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 hover:text-blue-600 hover:border-blue-200 transition"
+                        >
+                          <Icon className="text-sm text-blue-600" />
+                          <span>{label}</span>
+                        </a>
                       ))}
                     </div>
-                  ) : (
-                    <img
-                      src={project.images[0].src}
-                      alt={project.images[0].alt}
-                      className="w-full max-h-72 object-contain rounded-xl bg-slate-50 border border-slate-200/80 p-1.5"
-                    />
                   )}
                 </div>
-              )}
-            </div>
-          </motion.article>
-        ))}
+
+                {/* Media Preview */}
+                {project.images.length > 0 && (
+                  <div className={isFeatured ? "lg:col-span-7" : "pt-2"}>
+                    {project.liveUrl ? (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block rounded-xl overflow-hidden border border-slate-200 bg-slate-50 shadow-inner group/img"
+                      >
+                        <div className="flex items-center justify-between px-3.5 py-2 bg-slate-100 border-b border-slate-200/80">
+                          <div className="flex items-center gap-1.5">
+                            <span className="w-2.5 h-2.5 rounded-full bg-rose-400" />
+                            <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
+                            <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
+                          </div>
+                          <span className="text-xs font-medium text-slate-500 bg-white px-2.5 py-0.5 rounded border border-slate-200/80">
+                            https://{project.liveLabel}
+                          </span>
+                          <span className="text-xs font-semibold text-blue-600 group-hover/img:underline">
+                            Open ↗
+                          </span>
+                        </div>
+                        <div className="overflow-hidden">
+                          <img
+                            src={project.images[0].src}
+                            alt={project.images[0].alt}
+                            className="w-full max-h-80 object-cover object-top group-hover/img:scale-[1.02] transition-transform duration-500"
+                          />
+                        </div>
+                      </a>
+                    ) : project.images.length > 1 ? (
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        {project.images.map((img) => (
+                          <img
+                            key={img.alt}
+                            src={img.src}
+                            alt={img.alt}
+                            className="w-full h-44 object-contain rounded-xl bg-slate-50 border border-slate-200/80 p-1.5"
+                          />
+                        ))}
+                      </div>
+                    ) : (
+                      <img
+                        src={project.images[0].src}
+                        alt={project.images[0].alt}
+                        className="w-full max-h-60 object-contain rounded-xl bg-slate-50 border border-slate-200/80 p-1.5"
+                      />
+                    )}
+                  </div>
+                )}
+              </div>
+            </motion.article>
+          );
+        })}
       </div>
     </div>
   );

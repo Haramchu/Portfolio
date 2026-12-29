@@ -12,8 +12,8 @@ import { SiLine } from "react-icons/si";
 
 export default function Footer() {
   return (
-    <footer className="bg-white/80 backdrop-blur-md border-t border-slate-200/80 mt-16">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm text-slate-600">
+    <footer className="relative z-20 bg-white/85 backdrop-blur-md border-t border-slate-200/80 mt-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm text-slate-600">
         {/* Column 1: Profile */}
         <div className="lg:col-span-2 space-y-2.5">
           <div className="flex items-center gap-2.5">

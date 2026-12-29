@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
+import Seo from "../components/Seo";
 import profilePic from "../assets/clement.jpg";
 import amsesmanWebImg from "../assets/amsesman-web.jpg";
 import pjmWebImg from "../assets/pjm-web.jpg";
@@ -76,6 +77,11 @@ const featuredSites = [
 export default function Home() {
   return (
     <div className="space-y-16 py-6 sm:py-10">
+      <Seo
+        title="Clement Samuel Marly — Technical Consultant & Full-Stack Software Engineer"
+        description="Portfolio of Clement Samuel Marly — Technical Consultant at Verint, University of Indonesia Computer Science graduate, and Full-Stack Software Engineer based in Jakarta, Indonesia."
+        path="/"
+      />
       {/* Hero Section */}
       <section className="flex flex-col-reverse lg:flex-row items-center justify-between gap-10 lg:gap-14">
         {/* Left: Intro & CTAs */}
@@ -94,7 +100,7 @@ export default function Home() {
           </div>
 
           <div className="space-y-3">
-            <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.15]">
+            <h1 className="text-4xl sm:text-5xl xl:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.12]">
               Hi, I&apos;m{" "}
               <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-sky-500 bg-clip-text text-transparent">
                 Clement Samuel
@@ -147,13 +153,21 @@ export default function Home() {
           transition={{ duration: 0.55 }}
           className="relative flex-shrink-0"
         >
-          <div className="absolute -inset-3 rounded-full bg-gradient-to-tr from-blue-500/25 via-indigo-500/20 to-sky-400/25 blur-2xl" />
+          <div className="absolute -inset-4 rounded-full bg-gradient-to-tr from-blue-500/25 via-indigo-500/20 to-sky-400/25 blur-2xl" />
           <div className="relative p-1.5 rounded-full bg-gradient-to-tr from-blue-600 via-indigo-500 to-sky-400 shadow-xl">
             <img
               src={profilePic}
               alt="Clement Samuel Marly"
-              className="w-48 h-48 sm:w-56 sm:h-56 md:w-64 md:h-64 rounded-full object-cover border-4 border-white"
+              className="w-48 h-48 sm:w-56 sm:h-56 md:w-64 md:h-64 lg:w-72 lg:h-72 rounded-full object-cover border-4 border-white"
             />
+          </div>
+          <div className="hidden sm:flex items-center gap-1.5 absolute top-3 -left-6 px-3 py-1 rounded-full bg-white/95 backdrop-blur border border-slate-200 shadow-md text-[11px] font-semibold text-slate-700">
+            <span className="w-2 h-2 rounded-full bg-blue-500" />
+            <span>React · Java · Helm</span>
+          </div>
+          <div className="hidden sm:flex items-center gap-1.5 absolute bottom-10 -right-5 px-3 py-1 rounded-full bg-white/95 backdrop-blur border border-slate-200 shadow-md text-[11px] font-semibold text-amber-700">
+            <FaTrophy className="text-amber-500 text-[10px]" />
+            <span>QA Autothon #2</span>
           </div>
           <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap px-3.5 py-1 rounded-full bg-white/95 backdrop-blur border border-slate-200 shadow-md text-xs font-semibold text-slate-700">
             UI CS &apos;26 · Full-Stack &amp; QA
