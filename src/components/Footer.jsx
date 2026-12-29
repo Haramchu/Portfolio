@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import profilePic from "../assets/clement.jpg";
 import {
   FaEnvelope,
   FaLinkedin,
@@ -16,9 +17,11 @@ export default function Footer() {
         {/* Column 1: Profile */}
         <div className="lg:col-span-2 space-y-2.5">
           <div className="flex items-center gap-2.5">
-            <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-gradient-to-br from-blue-600 to-indigo-600 text-white font-bold text-xs shadow-sm">
-              CS
-            </span>
+            <img
+              src={profilePic}
+              alt="Clement Samuel"
+              className="w-8 h-8 rounded-full object-cover ring-2 ring-blue-600/20 shadow-sm"
+            />
             <h2 className="text-base font-bold text-slate-900">Clement Samuel Marly</h2>
           </div>
           <p className="text-sm text-slate-600 max-w-sm leading-relaxed">

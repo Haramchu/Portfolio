@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { FaBars, FaTimes, FaFileDownload } from "react-icons/fa";
+import profilePic from "../assets/clement.jpg";
 import DownloadModal from "./DownloadModal";
 
 const navLinks = [
@@ -32,9 +33,11 @@ export default function Navbar() {
             onClick={() => setMobileOpen(false)}
             className="flex items-center gap-2.5 group"
           >
-            <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white font-bold text-sm shadow-sm group-hover:shadow-md transition">
-              CS
-            </span>
+            <img
+              src={profilePic}
+              alt="Clement Samuel"
+              className="w-9 h-9 rounded-full object-cover ring-2 ring-blue-600/20 shadow-sm group-hover:ring-blue-600/50 transition"
+            />
             <div className="leading-tight">
               <span className="block text-base sm:text-lg font-bold text-slate-900 group-hover:text-blue-600 transition">
                 Clement Samuel
