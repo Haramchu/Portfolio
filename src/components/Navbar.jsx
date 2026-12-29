@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { FaBars, FaTimes } from "react-icons/fa";
+import { FaBars, FaTimes, FaFileDownload } from "react-icons/fa";
 import DownloadModal from "./DownloadModal";
 
 const navLinks = [
+  { to: "/", label: "Home" },
   { to: "/about", label: "About" },
   { to: "/projects", label: "Projects" },
   { to: "/experience", label: "Experience" },
@@ -24,26 +25,38 @@ export default function Navbar() {
 
   return (
     <>
-      <nav className="sticky top-0 z-40 bg-white/90 backdrop-blur border-b shadow-sm">
-        <div className="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
+      <nav className="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-slate-200/70">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex justify-between items-center">
           <Link
             to="/"
             onClick={() => setMobileOpen(false)}
-            className="text-xl font-bold text-gray-900 hover:text-blue-600 transition"
+            className="flex items-center gap-2.5 group"
           >
-            Clement Samuel
+            <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white font-bold text-sm shadow-sm group-hover:shadow-md transition">
+              CS
+            </span>
+            <div className="leading-tight">
+              <span className="block text-base sm:text-lg font-bold text-slate-900 group-hover:text-blue-600 transition">
+                Clement Samuel
+              </span>
+              <span className="hidden sm:block text-[11px] font-medium text-slate-500">
+                Technical Consultant
+              </span>
+            </div>
           </Link>
 
           {/* Desktop nav */}
-          <div className="hidden sm:flex items-center space-x-6 text-sm font-medium text-gray-600">
+          <div className="hidden sm:flex items-center gap-1.5 text-sm font-medium">
             {navLinks.map(({ to, label }) => {
               const active = location.pathname === to;
               return (
                 <Link
                   key={to}
                   to={to}
-                  className={`transition ${
-                    active ? "text-blue-600 font-semibold" : "hover:text-blue-600"
+                  className={`px-3.5 py-1.5 rounded-lg transition ${
+                    active
+                      ? "bg-blue-50 text-blue-700 font-semibold"
+                      : "text-slate-600 hover:text-slate-900 hover:bg-slate-100/80"
                   }`}
                 >
                   {label}
@@ -52,9 +65,10 @@ export default function Navbar() {
             })}
             <button
               onClick={() => setShowModal(true)}
-              className="bg-blue-600 text-white px-3.5 py-1.5 rounded-lg hover:bg-blue-700 transition shadow-sm"
+              className="ml-2 inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-4 py-1.5 rounded-lg hover:from-blue-700 hover:to-indigo-700 transition shadow-sm hover:shadow"
             >
-              Resume
+              <FaFileDownload className="text-xs" />
+              <span>Resume</span>
             </button>
           </div>
 
@@ -63,7 +77,7 @@ export default function Navbar() {
             type="button"
             aria-label="Toggle navigation menu"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="sm:hidden p-2 text-gray-700 hover:text-blue-600 transition"
+            className="sm:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100 hover:text-blue-600 transition"
           >
             {mobileOpen ? <FaTimes className="text-xl" /> : <FaBars className="text-xl" />}
           </button>
@@ -71,7 +85,7 @@ export default function Navbar() {
 
         {/* Mobile dropdown */}
         {mobileOpen && (
-          <div className="sm:hidden border-t bg-white px-6 py-4 space-y-3 text-sm font-medium text-gray-700">
+          <div className="sm:hidden border-t border-slate-200/70 bg-white/95 backdrop-blur-md px-4 py-4 space-y-2 text-sm font-medium text-slate-700">
             {navLinks.map(({ to, label }) => {
               const active = location.pathname === to;
               return (
@@ -79,8 +93,10 @@ export default function Navbar() {
                   key={to}
                   to={to}
                   onClick={() => setMobileOpen(false)}
-                  className={`block py-1 transition ${
-                    active ? "text-blue-600 font-semibold" : "hover:text-blue-600"
+                  className={`block px-3 py-2 rounded-lg transition ${
+                    active
+                      ? "bg-blue-50 text-blue-700 font-semibold"
+                      : "hover:bg-slate-100 hover:text-slate-900"
                   }`}
                 >
                   {label}
@@ -92,9 +108,10 @@ export default function Navbar() {
                 setMobileOpen(false);
                 setShowModal(true);
               }}
-              className="w-full bg-blue-600 text-white px-3.5 py-2 rounded-lg hover:bg-blue-700 transition text-center"
+              className="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-3.5 py-2.5 rounded-lg hover:from-blue-700 hover:to-indigo-700 transition shadow-sm"
             >
-              Download Resume
+              <FaFileDownload className="text-xs" />
+              <span>Download Resume</span>
             </button>
           </div>
         )}
