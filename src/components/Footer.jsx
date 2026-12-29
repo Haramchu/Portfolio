@@ -17,9 +17,9 @@ export default function Footer() {
         <div>
           <h2 className="text-lg font-semibold text-gray-900">Clement Samuel Marly</h2>
           <p className="mt-2 text-sm text-gray-600">
-            Information Systems undergraduate at UI. Passionate about code, mentoring, and creativity.
+            Technical Consultant at Verint · UI Computer Science Graduate.
           </p>
-          <p className="mt-4 text-xs text-gray-400">© 2025 Clement Samuel. All rights reserved.</p>
+          <p className="mt-4 text-xs text-gray-400">© 2026 Clement Samuel. All rights reserved.</p>
         </div>
 
         {/* Column 2: Contact - Part 1 */}
@@ -36,7 +36,7 @@ export default function Footer() {
             </li>
             <li className="flex items-center gap-2">
               <FaGithub className="text-blue-600" />
-              <a href="https://github.com/YOUR_USERNAME" target="_blank" rel="noreferrer" className="hover:underline">GitHub</a>
+              <a href="https://github.com/haramchu" target="_blank" rel="noreferrer" className="hover:underline">GitHub</a>
             </li>
             <li className="flex items-center gap-2">
               <FaInstagram className="text-blue-600" />

@@ -21,12 +21,14 @@ export default function Home() {
         transition={{ duration: 0.8 }}
         className="flex-1 space-y-4"
       >
+        <span className="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-700">
+          Technical Consultant @ Verint
+        </span>
         <h1 className="text-4xl font-extrabold text-gray-900">
           Hi, I’m Clement 👋
         </h1>
         <p className="text-lg text-gray-600 leading-relaxed">
-          Information Systems student at University of Indonesia. I build tech-driven
-          solutions, mentor students, and explore creativity through code and photography.
+          Technical Consultant at Verint and University of Indonesia Computer Science graduate. I build microservices-based full-stack enterprise applications, mentor students, and explore creativity through code and photography.
         </p>
         {/* Social Icons */}
         <div className="flex flex-wrap items-center gap-4 mt-4 text-gray-600 text-2xl">

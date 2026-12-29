@@ -10,13 +10,24 @@ export default function Experience() {
     >
       <h2 className="text-2xl font-semibold mb-4">Experience</h2>
 
+      {/* Verint */}
+      <div className="border p-6 rounded-lg shadow-sm space-y-2 bg-white">
+        <h3 className="text-lg font-semibold">Technical Consultant – Verint</h3>
+        <p className="text-sm text-gray-500">Oct 2026 – Present · Jakarta, Indonesia</p>
+        <ul className="list-disc ml-5 text-gray-700 text-sm">
+          <li>Develop and maintain microservices-based full-stack enterprise applications using React.js (JavaScript) for frontend services and Java for backend services.</li>
+          <li>Author and manage YAML configurations for Helm charts, container deployments, and CI/CD pipelines to automate builds, updates, and multi-environment rollouts.</li>
+          <li>Contribute across the full development lifecycle—from feature implementation and service integration to troubleshooting and deployment support.</li>
+        </ul>
+      </div>
+
       {/* JerseyCorner */}
       <div className="border p-6 rounded-lg shadow-sm space-y-2 bg-white">
         <h3 className="text-lg font-semibold">Founder – JerseyCorner</h3>
-        <p className="text-sm text-gray-500">Aug 2024 – Present · West Jakarta</p>
+        <p className="text-sm text-gray-500">Aug 2024 – Present · West Jakarta, Indonesia</p>
         <ul className="list-disc ml-5 text-gray-700 text-sm">
-          <li>Founded an online store for vintage football jerseys (Ronaldo, Beckham, etc).</li>
-          <li>Managed branding, sourcing, marketing, and customer service.</li>
+          <li>Built and manage an online store specializing in vintage football jerseys from legendary players such as Ronaldo, Beckham, and Zidane.</li>
+          <li>Handle product management, customer engagement, pricing, and marketing through social media and e-commerce platforms.</li>
           <li>Built presence via Instagram, TikTok, and Linktree.</li>
         </ul>
       </div>
