@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { FaGraduationCap, FaAward, FaCertificate, FaTools, FaGlobe } from "react-icons/fa";
+import Seo from "../components/Seo";
 
 const education = [
   {
@@ -54,36 +55,72 @@ export default function About() {
       transition={{ duration: 0.45 }}
       className="space-y-8 py-6"
     >
+      <Seo
+        title="About | Clement Samuel Marly"
+        description="Learn about Clement Samuel Marly's background, University of Indonesia Computer Science education, awards, certifications, and full-stack engineering toolkit."
+        path="/about"
+      />
       <div className="space-y-1.5">
-        <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
           About Me
-        </h2>
+        </h1>
         <p className="text-sm sm:text-base text-slate-600">
           Background, education, awards, and technical toolkit.
         </p>
       </div>
 
-      {/* Bio */}
-      <section className="bg-white border border-slate-200/80 rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
-        <div className="text-slate-700 leading-relaxed space-y-3.5 text-sm sm:text-base">
-          <p>
-            I’m a <strong className="text-slate-900">Technical Consultant at Verint</strong> and a Computer Science (Information Systems) graduate from the{" "}
-            <strong className="text-slate-900">University of Indonesia</strong> with a passion for building scalable solutions and mentoring others.
-          </p>
-          <p>
-            In my current role, I develop and maintain microservices-based full-stack enterprise applications using React.js and Java, alongside authoring Helm charts, container deployments, and CI/CD pipelines. Previously, I interned as an SDET at{" "}
-            <strong className="text-slate-900">tiket.com</strong> and placed 2nd in the{" "}
-            <strong className="text-slate-900">QA Autothon Nov’25</strong>.
-          </p>
-          <p>
-            At UI, I served as a Teaching Assistant across multiple programming, operating systems, and agile development courses, and led technology, publication, and event initiatives in student organizations. I’m also interested in AI-powered development, responsible AI, and prompt engineering.
-          </p>
-          <p>
-            Outside of engineering, I’m a photography enthusiast, competitive in sports, and the founder of{" "}
-            <strong className="text-slate-900">JerseyCorner</strong>—an online store specializing in vintage football jerseys.
-          </p>
-        </div>
-      </section>
+      {/* Bio & Quick Facts */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <section className="lg:col-span-8 bg-white border border-slate-200/80 rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
+          <div className="text-slate-700 leading-relaxed space-y-3.5 text-sm sm:text-base">
+            <p>
+              I’m a <strong className="text-slate-900">Technical Consultant at Verint</strong> and a Computer Science (Information Systems) graduate from the{" "}
+              <strong className="text-slate-900">University of Indonesia</strong> with a passion for building scalable solutions and mentoring others.
+            </p>
+            <p>
+              In my current role, I develop and maintain microservices-based full-stack enterprise applications using React.js and Java, alongside authoring Helm charts, container deployments, and CI/CD pipelines. Previously, I interned as an SDET at{" "}
+              <strong className="text-slate-900">tiket.com</strong> and placed 2nd in the{" "}
+              <strong className="text-slate-900">QA Autothon Nov’25</strong>.
+            </p>
+            <p>
+              At UI, I served as a Teaching Assistant across multiple programming, operating systems, and agile development courses, and led technology, publication, and event initiatives in student organizations. I’m also interested in AI-powered development, responsible AI, and prompt engineering.
+            </p>
+            <p>
+              Outside of engineering, I’m a photography enthusiast, competitive in sports, and the founder of{" "}
+              <strong className="text-slate-900">JerseyCorner</strong>—an online store specializing in vintage football jerseys.
+            </p>
+          </div>
+        </section>
+
+        <aside className="lg:col-span-4 bg-gradient-to-br from-slate-900 via-slate-800 to-blue-950 text-white rounded-2xl p-6 sm:p-7 shadow-sm flex flex-col justify-between space-y-6">
+          <div className="space-y-1">
+            <p className="text-xs font-semibold uppercase tracking-wider text-blue-300">
+              Snapshot
+            </p>
+            <h3 className="text-xl font-bold">At a Glance</h3>
+          </div>
+          <dl className="space-y-3.5 text-sm">
+            <div className="border-b border-white/10 pb-2.5">
+              <dt className="text-xs text-slate-400">Current Role</dt>
+              <dd className="font-semibold text-white">Technical Consultant @ Verint</dd>
+            </div>
+            <div className="border-b border-white/10 pb-2.5">
+              <dt className="text-xs text-slate-400">Education</dt>
+              <dd className="font-semibold text-white">B.Comp.Sc. · University of Indonesia</dd>
+            </div>
+            <div className="border-b border-white/10 pb-2.5">
+              <dt className="text-xs text-slate-400">Location</dt>
+              <dd className="font-semibold text-white">Jakarta, Indonesia</dd>
+            </div>
+            <div>
+              <dt className="text-xs text-slate-400">Specialties</dt>
+              <dd className="font-semibold text-blue-200">
+                Full-Stack · Microservices · DevOps · QA
+              </dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
 
       {/* Education & Honors */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

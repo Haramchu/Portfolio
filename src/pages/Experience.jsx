@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import Seo from "../components/Seo";
 
 const EXPERIENCES = [
   {
@@ -154,18 +155,69 @@ export default function Experience() {
       transition={{ duration: 0.45 }}
       className="py-6 space-y-8"
     >
+      <Seo
+        title="Experience | Clement Samuel Marly"
+        description="Professional experience of Clement Samuel Marly — Technical Consultant at Verint, QA Engineer Intern, Teaching Assistant at University of Indonesia, and Founder of JerseyCorner."
+        path="/experience"
+      />
       <div className="space-y-1.5">
-        <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
           Experience
-        </h2>
+        </h1>
         <p className="text-sm sm:text-base text-slate-600">
           Professional consulting, QA engineering, teaching, entrepreneurship, and campus leadership.
         </p>
       </div>
 
-      {/* Timeline */}
-      <div className="relative pl-6 sm:pl-8 space-y-6 before:absolute before:left-2.5 sm:before:left-3 before:top-2 before:bottom-2 before:w-0.5 before:bg-gradient-to-b before:from-blue-500 before:via-slate-200 before:to-slate-200">
-        {EXPERIENCES.map((item, idx) => (
+      {/* Summary Sidebar + Timeline */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <aside className="lg:col-span-4 lg:sticky lg:top-24 space-y-4">
+          <div className="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-sm space-y-5">
+            <div>
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                Current Role
+              </span>
+              <h3 className="text-lg font-bold text-slate-900 mt-2.5">
+                Technical Consultant @ Verint
+              </h3>
+              <p className="text-xs text-slate-500 mt-0.5">Jakarta, Indonesia · Oct 2026 – Present</p>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3 pt-2 border-t border-slate-100">
+              <div className="rounded-xl bg-slate-50 border border-slate-200/70 p-3">
+                <p className="text-xl font-extrabold text-slate-900">12</p>
+                <p className="text-xs text-slate-500">Total Roles</p>
+              </div>
+              <div className="rounded-xl bg-slate-50 border border-slate-200/70 p-3">
+                <p className="text-xl font-extrabold text-blue-600">5x</p>
+                <p className="text-xs text-slate-500">UI Teaching Asst.</p>
+              </div>
+            </div>
+
+            <div className="space-y-2 pt-2 border-t border-slate-100">
+              <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                Core Focus
+              </p>
+              <div className="flex flex-wrap gap-1.5">
+                {["React.js", "Java", "Microservices", "Helm & YAML", "CI/CD", "QA Automation"].map(
+                  (tag) => (
+                    <span
+                      key={tag}
+                      className="px-2.5 py-1 text-xs font-medium rounded-full bg-slate-50 text-slate-700 border border-slate-200/80"
+                    >
+                      {tag}
+                    </span>
+                  )
+                )}
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        {/* Timeline */}
+        <div className="lg:col-span-8 relative pl-6 sm:pl-8 space-y-6 before:absolute before:left-2.5 sm:before:left-3 before:top-2 before:bottom-2 before:w-0.5 before:bg-gradient-to-b before:from-blue-500 before:via-slate-200 before:to-slate-200">
+          {EXPERIENCES.map((item, idx) => (
           <motion.div
             key={`${item.role}-${item.period}`}
             initial={{ opacity: 0, y: 14 }}
@@ -211,6 +263,7 @@ export default function Experience() {
             </div>
           </motion.div>
         ))}
+        </div>
       </div>
     </motion.div>
   );

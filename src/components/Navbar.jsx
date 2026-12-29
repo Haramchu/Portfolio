@@ -27,7 +27,7 @@ export default function Navbar() {
   return (
     <>
       <nav className="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-slate-200/70">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex justify-between items-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex justify-between items-center">
           <Link
             to="/"
             onClick={() => setMobileOpen(false)}
